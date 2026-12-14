@@ -35,7 +35,8 @@
     var vw = window.innerWidth, vh = window.innerHeight;
     var m = Math.round(Math.min(vw, vh) * MARGIN) + 8;
     var maxW = vw - 2 * m, maxH = vh - 2 * m - capH;
-    var s = Math.min(maxW / naturalW, maxH / naturalH, 2.5);   // don't blow small images up past 2.5x
+    var s = Math.min(maxW / naturalW, maxH / naturalH);       // fill the same box whatever the file's resolution
+    if (naturalW < 700 && naturalH < 700) s = Math.min(s, 2.5); // only genuinely small images (icons, crops) stay capped
     var w = naturalW * s, h = naturalH * s;
     return { left: (vw - w) / 2, top: (vh - h - capH) / 2, width: w, height: h };
   }

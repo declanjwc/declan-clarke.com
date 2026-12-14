@@ -113,6 +113,11 @@ h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; }
 .lead-art img { width: 100%; max-height: 680px; object-fit: contain; }
 .lead-art.dia { padding: clamp(20px, 5vw, 64px) clamp(20px, 10vw, 160px); } .lead-art.dia svg { width: 100%; height: auto; }
 .lead figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+/* Render gallery: hero render full width, two supporting renders split the same width below; one 16:9 frame for all three */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+.gallery figure { margin: 0; } .gallery .g-main { grid-column: 1 / -1; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--render); }
+@media (max-width: 520px) { .gallery { grid-template-columns: 1fr; gap: 20px; } }
 .body { display: grid; grid-template-columns: 3fr 9fr; gap: 20px; padding-bottom: 64px; }
 .body .prose { grid-column: 2; max-width: var(--read); }
 @media (max-width: 760px) { .body { grid-template-columns: 1fr; } .body .prose { grid-column: 1; } }
